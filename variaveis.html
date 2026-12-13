@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Valor</title>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+        }
+        header{
+            padding: 30px;
+            margin-bottom: 20px;
+            background-color: rgb(207, 207, 207);
+            color: rgb(0, 0, 0);
+        }
+        article{
+            padding: 30px;
+        }
+        select, option{
+            padding: 5px;
+            border-radius: 10px 10px 0px 0px;
+        }
+        input{
+            outline: none;
+            border: none;
+            height: 30px;
+            font-size: 30px;
+            font-weight: bold;
+            margin: 20px;
+            display: flex;
+        }
+        #retorna{
+            
+            height: 30px;
+            font-size: 30px;
+            font-weight: bold;
+            margin: 20px;
+            display: flex;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1 id="tituloHeader">Conversor de Valores (2026)</h1>
+    </header>
+    <article>
+        <select name="selecionar" id="opcao">
+            <option value="moeda">Moeda R$/U$/€</option>
+            <option value="comprimento">Comprimento Km/M/Cm/Mm</option>
+            <option value="temperatura">Temperatura °C/F/K</option>
+        </select> <br>
+        <input type="text" id="recebe" placeholder="--,--"> <p id="retorna">--,--</p>
+        
+    </article>
+
+    <script>
+        const tipo = document.getElementById("opcao");
+        const inputValor = document.getElementById("recebe");
+        const retorno = document.getElementById("retorna");
+
+        function calcular() {
+            if (inputValor.value === "") {
+                retorno.textContent = "--,--";
+                return;
+            }
+            const valorNum = Number(inputValor.value);
+            const categoria = tipo.value;
+
+            if (categoria === "moeda") {
+                const retornoDolar = (valorNum / 5.75).toFixed(2);
+                const retornoEuro = (valorNum / 6.2).toFixed(2);
+                retorno.textContent = `U$: ${retornoDolar} / €: ${retornoEuro}`;
+            } else if (categoria === "comprimento") {
+                retorno.textContent = `Km: ${valorNum / 1000} / Cm: ${valorNum * 100} / Mm: ${valorNum * 1000}`;
+            } else {
+                const fahrenheit = (valorNum * 1.8 + 32).toFixed(2);
+                const kelvin = (valorNum + 273.15).toFixed(2);
+                retorno.textContent = `°F: ${fahrenheit} / K: ${kelvin}`;
+            }
+        }
+        inputValor.addEventListener("input", calcular);
+        tipo.addEventListener("change", calcular);
+    </script>
+</body>
+
+</html>
